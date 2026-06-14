@@ -1,0 +1,146 @@
+.el-dialog.yy-dialog {
+  --el-dialog-width: 80%;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 60px;
+  max-width: 1150px;
+  min-width: 720px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+
+  .el-dialog__header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 56px;
+    padding: 0;
+    background: linear-gradient(135deg, #1E40AF, #0F766E);
+  }
+
+  .el-dialog__title {
+    color: #fff;
+    font-weight: 600;
+    font-size: 17px;
+  }
+
+  .el-dialog__headerbtn .el-dialog__close {
+    color: #fff;
+    font-size: 20px;
+    &:hover { color: #93C5FD; }
+  }
+
+  .el-dialog__body {
+    padding: 24px 32px;
+    font-size: 15px;
+  }
+}
+
+.el-select__placeholder,
+.el-input__inner::placeholder,
+.el-textarea__inner::placeholder {
+  color: #94A3B8;
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 8px;
+  box-shadow: none !important;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: #1E40AF !important;
+  }
+}
+
+.editform {
+  background: none;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 15px;
+
+  .el-form-item {
+    padding: 0;
+    margin: 0;
+    width: calc(50% - 10px);
+    height: auto;
+
+    &:has(.ql),
+    &:has(textarea) {
+      width: 100%;
+    }
+  }
+
+  .el-form-item__label {
+    width: 120px;
+    font-weight: 500;
+    color: #475569;
+    font-size: 14px;
+  }
+
+  .el-form-item__content {
+    align-items: flex-start;
+  }
+
+  .el-upload-list--picture-card {
+    --el-upload-list-picture-card-size: 100px;
+  }
+  .el-upload--picture-card {
+    --el-upload-picture-card-size: 100px;
+  }
+
+  .btn-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 8px 0 0;
+    gap: 16px;
+
+    .submit-btn {
+      border: none;
+      color: #fff;
+      background: linear-gradient(135deg, #1E40AF, #0F766E);
+      border-radius: 8px;
+      height: 42px;
+      min-width: 160px;
+      font-weight: 500;
+      font-size: 15px;
+      transition: all 0.2s;
+      &:hover {
+        opacity: 0.9;
+        box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+      }
+    }
+
+    .cancel-btn {
+      border: 1px solid #E2E8F0;
+      color: #475569;
+      background: #fff;
+      border-radius: 8px;
+      height: 42px;
+      min-width: 160px;
+      font-weight: 500;
+      font-size: 15px;
+      transition: all 0.2s;
+      &:hover {
+        background: #F1F5F9;
+        border-color: #CBD5E1;
+      }
+    }
+  }
+
+  .face-form-item {
+    display: flex;
+    img {
+      width: 102px;
+      height: 102px;
+      border-radius: 8px;
+      border: 1px solid #E2E8F0;
+      object-fit: cover;
+    }
+  }
+}

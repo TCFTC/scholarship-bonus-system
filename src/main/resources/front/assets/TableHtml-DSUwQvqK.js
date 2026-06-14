@@ -1,0 +1,1 @@
+import{Vt as e,Wt as t,rt as n,st as r,u as i,xt as a}from"./index.dev-DYMtaLQx.js";var o=Object.assign({inheritAttrs:!1},{__name:`TableHtml`,props:[`value`],setup(o){let s=n(()=>i(o.value));return(n,i)=>(a(),r(`span`,null,t(e(s)),1))}});export{o as default};

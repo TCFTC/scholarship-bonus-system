@@ -1,0 +1,1 @@
+import{Wt as e,ct as t,it as n,st as r,xt as i}from"./index.dev-DYMtaLQx.js";var a={class:`bt2`},o={class:`title`},s={__name:`CenterTitle`,props:[`title`],setup(s){return(c,l)=>(i(),r(`div`,a,[n(`div`,o,[t(e(s.title),1),l[0]||=n(`i`,null,null,-1)])]))}};export{s as t};

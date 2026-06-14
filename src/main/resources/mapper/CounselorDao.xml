@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.CounselorDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.yb.entity.CounselorEntity" id="fudaoyuanMap">
+        <result property="counselorAccount" column="counselor_account"/>
+        <result property="password" column="password"/>
+        <result property="counselorName" column="counselor_name"/>
+        <result property="gender" column="gender"/>
+        <result property="age" column="age"/>
+        <result property="phone" column="phone"/>
+        <result property="avatar" column="avatar"/>
+        <result property="department" column="department"/>
+        <result property="className" column="class_name"/>
+        <result property="office_location" column="office_location"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.yb.entity.vo.CounselorVO" >
+		SELECT * FROM counselor  fudaoyuan         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.yb.entity.vo.CounselorVO" >
+		SELECT  counselor.* FROM counselor  fudaoyuan 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.yb.entity.view.CounselorView" >
+
+		SELECT  counselor.* FROM counselor  fudaoyuan 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.yb.entity.view.CounselorView" >
+		SELECT * FROM counselor  fudaoyuan <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>

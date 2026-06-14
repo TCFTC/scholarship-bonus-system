@@ -1,0 +1,8 @@
+# 云服务器 runtime 部署：仅构建小镜像（需 target/*.jar 已存在）
+# 与 docker-compose.yml 叠加使用
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.runtime

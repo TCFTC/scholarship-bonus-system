@@ -1,0 +1,116 @@
+.list-page {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 5%;
+  font-size: 15px;
+
+  .list-box {
+    padding-top: 20px;
+    width: 100%;
+    display: flex;
+    gap: 24px;
+  }
+
+  .left {
+    flex: auto;
+    width: 0;
+  }
+
+  .right {
+    flex: none;
+    width: 260px;
+  }
+}
+
+.search-wrapper {
+  background: #fff;
+  padding: 20px 24px 12px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  border: 1px solid #E2E8F0;
+
+  .el-form-item {
+    margin-bottom: 12px;
+  }
+  .el-form-item__content {
+    font-size: inherit;
+  }
+  .el-form-item__label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #475569;
+    line-height: 40px;
+  }
+  .el-form--inline .el-form-item {
+    margin-right: 12px;
+  }
+
+  .el-input {
+    font-size: 14px;
+    --el-input-width: 180px;
+    --el-input-height: 40px;
+  }
+
+  .el-select {
+    --el-select-width: 180px;
+    --el-select-height: 40px;
+  }
+
+  .el-select__wrapper {
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px #E2E8F0;
+    font-size: 14px;
+    line-height: 40px;
+    min-height: 40px;
+    padding: 0 12px;
+    transition: all 0.2s;
+
+    &:hover {
+      box-shadow: 0 0 0 1px #4F46E5;
+    }
+  }
+
+  .el-date-editor.el-input,
+  .el-date-editor.el-input__wrapper {
+    width: 200px;
+  }
+
+  .searchbtn .el-button {
+    font-size: 14px;
+    font-weight: 500;
+    height: 40px;
+    line-height: 40px;
+    background: linear-gradient(135deg, #4F46E5, #7C3AED);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0 24px;
+    transition: all 0.2s;
+
+    &:hover {
+      opacity: 0.9;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+  }
+}
+
+.pagination {
+  width: 100%;
+  margin: 16px 0;
+
+  .el-pagination {
+    --el-pagination-button-bg-color: #fff;
+  }
+  .el-pagination.is-background .el-pager li.is-active {
+    background-color: #4F46E5;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .el-pagination.is-background .btn-next,
+  .el-pagination.is-background .btn-prev {
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid #E2E8F0;
+  }
+}

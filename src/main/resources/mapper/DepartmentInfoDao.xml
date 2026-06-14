@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.DepartmentInfoDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.yb.entity.DepartmentInfoEntity" id="yuanxixinxiMap">
+        <result property="department" column="department"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.yb.entity.vo.DepartmentInfoVO" >
+		SELECT * FROM department_info  yuanxixinxi         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.yb.entity.vo.DepartmentInfoVO" >
+		SELECT  department_info.* FROM department_info  yuanxixinxi 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.yb.entity.view.DepartmentInfoView" >
+
+		SELECT  department_info.* FROM department_info  yuanxixinxi 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.yb.entity.view.DepartmentInfoView" >
+		SELECT * FROM department_info  yuanxixinxi <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>

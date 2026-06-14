@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- element的css -->
+    <link href="http://codegen.caihongy.cn/20251017/2a1ee0025b274c37b009a0e248c4a522.css" rel="stylesheet" />
+    <!-- element的中文包 -->
+    <script src="http://codegen.caihongy.cn/20251017/f002072196c14105b4a96a074169c742.js"></script>
+    <!-- swiper的css -->
+    <link rel="stylesheet" href="http://codegen.caihongy.cn/20251030/9084f8e90df341a69eec4e7e981a4409.css" />
+    <!-- swiper的js -->
+    <script src="http://codegen.caihongy.cn/20251030/c767d6af181944489b1a213503a98ddb.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>客户端-奖助学金管理系统的设计与实现</title>
+    <script type="module" crossorigin src="./assets/index-B8DExWCD.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BB7AiYI7.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <!-- echarts -->
+    <script src="http://codegen.caihongy.cn/20251017/0e340dddeaab4c599034b93bc2b92629.js" defer></script>
+  </body>
+</html>

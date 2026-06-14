@@ -1,0 +1,93 @@
+digraph ER {
+  graph [rankdir=TB, bgcolor=white, fontname="Microsoft YaHei", splines=ortho, nodesep=0.45, ranksep=0.55];
+  node [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, width=1.1, height=0.45, fillcolor="#E8F4FC"];
+  edge [fontname="Microsoft YaHei", fontsize=9, color="#333333"];
+
+  /* 组织与人员 */
+  院系 [fillcolor="#D6EAF8"];
+  班级 [fillcolor="#D6EAF8"];
+  学生 [fillcolor="#AED6F1"];
+  辅导员 [fillcolor="#AED6F1"];
+  教务 [fillcolor="#AED6F1"];
+  管理员 [fillcolor="#AED6F1"];
+
+  /* 奖助申请 */
+  奖助学金项目 [fillcolor="#D5F5E3"];
+  申请信息 [fillcolor="#D5F5E3"];
+  奖金发放 [fillcolor="#D5F5E3"];
+  审核日志 [fillcolor="#E5E8E8"];
+
+  /* 评议评定 */
+  评议投票 [fillcolor="#FDEBD0"];
+  投票信息 [fillcolor="#FDEBD0"];
+  评定结果 [fillcolor="#FDEBD0"];
+  评议评论 [fillcolor="#FDEBD0"];
+
+  /* 学业与筛查 */
+  考试成绩 [fillcolor="#E8DAEF"];
+  综合排名 [fillcolor="#E8DAEF"];
+  违纪记录 [fillcolor="#E8DAEF"];
+  智能筛查 [fillcolor="#E8DAEF"];
+
+  /* 异议 */
+  异议信息 [fillcolor="#FADBD8"];
+  异议处理 [fillcolor="#FADBD8"];
+  异议聊天 [fillcolor="#FADBD8"];
+
+  /* 系统与其他 */
+  AI证明材料 [fillcolor="#F9E79F"];
+  系统通知 [fillcolor="#E5E8E8"];
+  班级公告 [fillcolor="#E5E8E8"];
+  收藏 [fillcolor="#E5E8E8"];
+  系统日志 [fillcolor="#E5E8E8"];
+
+  /* 组织 */
+  院系 -> 班级 [label="1:N"];
+  院系 -> 学生 [label="1:N"];
+  班级 -> 学生 [label="1:N"];
+  辅导员 -> 班级 [label="1:N"];
+
+  /* 申请 */
+  奖助学金项目 -> 申请信息 [label="1:N"];
+  学生 -> 申请信息 [label="1:N"];
+  申请信息 -> 奖金发放 [label="1:1"];
+  申请信息 -> 审核日志 [label="1:N"];
+  申请信息 -> AI证明材料 [label="1:N"];
+  教务 -> 申请信息 [label="1:N"];
+  管理员 -> 奖助学金项目 [label="1:N"];
+
+  /* 评议 */
+  辅导员 -> 评议投票 [label="1:N"];
+  学生 -> 评议投票 [label="1:N"];
+  评议投票 -> 投票信息 [label="1:N"];
+  学生 -> 投票信息 [label="1:N"];
+  评议投票 -> 评定结果 [label="1:1"];
+  教务 -> 评定结果 [label="1:N"];
+  评议投票 -> 评议评论 [label="1:N"];
+  评议投票 -> 异议信息 [label="1:N"];
+
+  /* 学业 */
+  教务 -> 考试成绩 [label="1:N"];
+  学生 -> 考试成绩 [label="1:N"];
+  考试成绩 -> 综合排名 [label="1:N"];
+  学生 -> 综合排名 [label="1:N"];
+  学生 -> 违纪记录 [label="1:N"];
+  学生 -> 智能筛查 [label="1:1"];
+  违纪记录 -> 智能筛查 [label="N:1"];
+  考试成绩 -> 智能筛查 [label="N:1"];
+
+  /* 异议 */
+  学生 -> 异议信息 [label="1:N"];
+  异议信息 -> 异议处理 [label="1:N"];
+  异议信息 -> 异议聊天 [label="1:N"];
+
+  /* 系统 */
+  学生 -> 系统通知 [label="1:N"];
+  辅导员 -> 系统通知 [label="1:N"];
+  教务 -> 系统通知 [label="1:N"];
+  学生 -> 收藏 [label="1:N"];
+  奖助学金项目 -> 收藏 [label="1:N"];
+  辅导员 -> 班级公告 [label="1:N"];
+  班级 -> 班级公告 [label="1:N"];
+  管理员 -> 系统日志 [label="1:N"];
+}

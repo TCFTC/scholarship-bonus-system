@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.BusinessInfoDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.yb.entity.BusinessInfoEntity" id="yewuxinxiMap">
+        <result property="yewumingcheng" column="yewumingcheng"/>
+        <result property="jine" column="jine"/>
+        <result property="suoxuwenjian" column="suoxuwenjian"/>
+        <result property="tupian" column="tupian"/>
+        <result property="clickTime" column="click_time"/>
+        <result property="storeupnum" column="storeupnum"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.yb.entity.vo.BusinessInfoVO" >
+		SELECT * FROM business_info  yewuxinxi         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.yb.entity.vo.BusinessInfoVO" >
+		SELECT  business_info.* FROM business_info  yewuxinxi 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.yb.entity.view.BusinessInfoView" >
+
+		SELECT  business_info.* FROM business_info  yewuxinxi 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.yb.entity.view.BusinessInfoView" >
+		SELECT * FROM business_info  yewuxinxi <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>

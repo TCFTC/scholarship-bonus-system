@@ -1,0 +1,213 @@
+# ============================================================
+#  奖助学金管理系统 - Docker Compose 部署（云服务器推荐）
+# ============================================================
+#  首次部署:
+#    cp .env.example .env   # 修改密码与邮箱
+#    docker compose up -d --build
+#  检查表结构:
+#    docker exec -i scholarship-mysql mysql -uroot -p"${MYSQL_ROOT_PASSWORD:-123456}" < db/check_tables.sql
+#  查看日志: docker compose logs -f app
+#  本地日志目录: ./logs（挂载容器 /app/logs，含 xxl-job 执行日志）
+#  停止: docker compose down
+
+services:
+
+  mysql:
+    image: mysql:8.0
+    container_name: scholarship-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: springboot3w7p13w26
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./db/springboot3w7p13w26.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./db/02_migrate_safe.sql:/docker-entrypoint-initdb.d/02_migrate.sql:ro
+      - ./db/migrate_chat_memory.sql:/docker-entrypoint-initdb.d/03_chat_memory.sql:ro
+      - ./db/migrate_policy_docs.sql:/docker-entrypoint-initdb.d/04_policy_docs.sql:ro
+      - ./db/migrate_application_category_safe.sql:/docker-entrypoint-initdb.d/05_application_category.sql:ro
+      - ./db/migrate_review_vote_termination_deadline.sql:/docker-entrypoint-initdb.d/06_review_vote_termination.sql:ro
+      - ./db/migrate_review_vote_academic.sql:/docker-entrypoint-initdb.d/06b_review_vote_academic.sql:ro
+      - ./db/xxl_job_tables.sql:/docker-entrypoint-initdb.d/07_xxl_job.sql:ro
+      - ./db/xxl_job_preset_tasks.sql:/docker-entrypoint-initdb.d/08_xxl_job_tasks.sql:ro
+      - ./db/09_docker_extra_tables.sql:/docker-entrypoint-initdb.d/09_extra_tables.sql:ro
+      - ./db/10_docker_schema_align.sql:/docker-entrypoint-initdb.d/10_schema_align.sql:ro
+      - ./db/11_xxl_job_tasks_refresh.sql:/docker-entrypoint-initdb.d/11_xxl_job_refresh.sql:ro
+      - ./db/12_migrate_objection_info_audit_status.sql:/docker-entrypoint-initdb.d/12_objection_audit_status.sql:ro
+    # 必须用容器内 MYSQL_ROOT_PASSWORD 校验；仅 ping 或 compose 占位符可能与真实密码不一致却显示 healthy
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    networks:
+      - scholarship-net
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: scholarship-rabbitmq
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-guest}
+    ports:
+      - "${RABBITMQ_PORT:-5672}:5672"
+      - "${RABBITMQ_MGMT_PORT:-15672}:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - scholarship-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: scholarship-redis
+    restart: always
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - scholarship-net
+    volumes:
+      - redis-data:/data
+
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: scholarship-chromadb
+    restart: always
+    ports:
+      - "${CHROMADB_PORT:-8000}:8000"
+    volumes:
+      - chroma-data:/chroma/chroma
+    environment:
+      IS_PERSISTENT: "TRUE"
+      ANONYMIZED_TELEMETRY: "FALSE"
+    networks:
+      - scholarship-net
+
+  # 宿主机已有 MinIO（占用 9000）时不要启动此项，在 .env 中配置 MINIO_ENDPOINT 指向已有实例
+  minio:
+    image: minio/minio:latest
+    container_name: scholarship-minio
+    restart: always
+    profiles: ["with-minio"]
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin123}
+    ports:
+      - "${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio-data:/data
+    networks:
+      - scholarship-net
+
+  xxl-job-admin:
+    image: xuxueli/xxl-job-admin:2.4.1
+    container_name: scholarship-xxl-job-admin
+    restart: always
+    ports:
+      - "${XXL_JOB_PORT:-8088}:8080"
+    environment:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      JAVA_TOOL_OPTIONS: "-Dfile.encoding=UTF-8"
+      PARAMS: >-
+        --spring.datasource.url=jdbc:mysql://mysql:3306/xxl_job?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+        --spring.datasource.username=root
+        --spring.datasource.password=${MYSQL_ROOT_PASSWORD:-123456}
+        --xxl.job.accessToken=${XXL_JOB_ACCESS_TOKEN:-scholarship_xxl_token}
+        --server.servlet.encoding.charset=UTF-8
+        --server.servlet.encoding.force=true
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - scholarship-net
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: scholarship-app
+    restart: always
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/springboot3w7p13w26?useUnicode=true&characterEncoding=utf-8&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:-123456}
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SPRING_RABBITMQ_USERNAME: ${RABBITMQ_USER:-guest}
+      SPRING_RABBITMQ_PASSWORD: ${RABBITMQ_PASS:-guest}
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_MAIL_HOST: ${SPRING_MAIL_HOST:-smtp.qq.com}
+      SPRING_MAIL_PORT: ${SPRING_MAIL_PORT:-587}
+      SPRING_MAIL_USERNAME: ${SPRING_MAIL_USERNAME:-}
+      SPRING_MAIL_PASSWORD: ${SPRING_MAIL_PASSWORD:-}
+      CHROMADB_URL: http://chromadb:8000
+      APP_UPLOAD_PATH: /app/upload
+      MINIO_ENABLED: "true"
+      # 复用宿主机 MinIO 时用 host.docker.internal:9000；使用 compose 内 minio 服务时改为 http://minio:9000 并加 --profile with-minio
+      MINIO_ENDPOINT: ${MINIO_ENDPOINT:-http://couple-minio:9000}
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin123}
+      MINIO_BUCKET: ${MINIO_BUCKET:-scholarship}
+      JAVA_TOOL_OPTIONS: "-Xms256m -Xmx768m -Dfile.encoding=UTF-8"
+      XXL_JOB_ENABLED: ${XXL_JOB_ENABLED:-true}
+      XXL_JOB_ADMIN_ADDRESSES: http://xxl-job-admin:8080/xxl-job-admin
+      XXL_JOB_ACCESS_TOKEN: ${XXL_JOB_ACCESS_TOKEN:-scholarship_xxl_token}
+      XXL_JOB_EXECUTOR_APPNAME: scholarship-executor
+      XXL_JOB_EXECUTOR_PORT: "9999"
+      # app 同时接入 init_couple-net 与 scholarship-net，须固定注册地址，避免调度中心连错网段 IP
+      XXL_JOB_EXECUTOR_ADDRESS: http://scholarship-app:9999
+      LOG_FILE: /app/logs/app-runtime.log
+      BAILIAN_API_KEY: ${BAILIAN_API_KEY}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      chromadb:
+        condition: service_started
+      xxl-job-admin:
+        condition: service_started
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - upload-data:/app/upload
+      - ./logs:/app/logs
+    networks:
+      - scholarship-net
+      - init_couple-net
+
+volumes:
+  mysql-data:
+  redis-data:
+  upload-data:
+  chroma-data:
+  minio-data:
+
+networks:
+  scholarship-net:
+    driver: bridge
+  init_couple-net:
+    external: true

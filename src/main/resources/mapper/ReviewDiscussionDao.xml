@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.ReviewDiscussionDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.yb.entity.ReviewDiscussionEntity" id="discusspingyitoupiaoMap">
+        <result property="refId" column="ref_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="avatarUrl" column="avatar_url"/>
+        <result property="nickname" column="nickname"/>
+        <result property="content" column="content"/>
+        <result property="reply" column="reply"/>
+        <result property="thumbsUpCount" column="thumbs_up_count"/>
+        <result property="crazyCount" column="crazy_count"/>
+        <result property="isTop" column="is_top"/>
+        <result property="tUserIds" column="t_user_ids"/>
+        <result property="cUserIds" column="c_user_ids"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.yb.entity.vo.ReviewDiscussionVO" >
+		SELECT * FROM review_discussion  discusspingyitoupiao         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.yb.entity.vo.ReviewDiscussionVO" >
+		SELECT  review_discussion.* FROM review_discussion  discusspingyitoupiao 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.yb.entity.view.ReviewDiscussionView" >
+
+		SELECT  review_discussion.* FROM review_discussion  discusspingyitoupiao 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.yb.entity.view.ReviewDiscussionView" >
+		SELECT * FROM review_discussion  discusspingyitoupiao <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>

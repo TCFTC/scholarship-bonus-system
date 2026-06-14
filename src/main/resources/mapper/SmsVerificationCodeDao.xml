@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.SmsVerificationCodeDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.yb.entity.SmsVerificationCodeEntity" id="smsregistercodeMap">
+        <result property="mobile" column="mobile"/>
+        <result property="role" column="role"/>
+        <result property="code" column="code"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.yb.entity.vo.SmsVerificationCodeVO" >
+		SELECT * FROM sms_verification_code  smsregistercode         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.yb.entity.vo.SmsVerificationCodeVO" >
+		SELECT  sms_verification_code.* FROM sms_verification_code  smsregistercode 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.yb.entity.view.SmsVerificationCodeView" >
+
+		SELECT  sms_verification_code.* FROM sms_verification_code  smsregistercode 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.yb.entity.view.SmsVerificationCodeView" >
+		SELECT * FROM sms_verification_code  smsregistercode <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.AcademicAffairsDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.yb.entity.AcademicAffairsEntity" id="jiaowuMap">
+        <result property="academicAccount" column="academic_account"/>
+        <result property="password" column="password"/>
+        <result property="academic_name" column="academic_name"/>
+        <result property="gender" column="gender"/>
+        <result property="age" column="age"/>
+        <result property="phone" column="phone"/>
+        <result property="office_location" column="office_location"/>
+        <result property="avatar" column="avatar"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.yb.entity.vo.AcademicAffairsVO" >
+		SELECT * FROM academic_affairs  jiaowu         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.yb.entity.vo.AcademicAffairsVO" >
+		SELECT  academic_affairs.* FROM academic_affairs  jiaowu 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.yb.entity.view.AcademicAffairsView" >
+
+		SELECT  academic_affairs.* FROM academic_affairs  jiaowu 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.yb.entity.view.AcademicAffairsView" >
+		SELECT * FROM academic_affairs  jiaowu <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>

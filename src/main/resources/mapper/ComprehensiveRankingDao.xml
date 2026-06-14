@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.ComprehensiveRankingDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.yb.entity.ComprehensiveRankingEntity" id="zonghepaimingMap">
+        <result property="studentNo" column="student_no"/>
+        <result property="studentName" column="student_name"/>
+        <result property="department" column="department"/>
+        <result property="className" column="class_name"/>
+        <result property="credit" column="credit"/>
+        <result property="score" column="score"/>
+        <result property="ranking" column="ranking"/>
+        <result property="avatar" column="avatar"/>
+        <result property="counselorAccount" column="counselor_account"/>
+        <result property="counselorName" column="counselor_name"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.yb.entity.vo.ComprehensiveRankingVO" >
+		SELECT * FROM comprehensive_ranking  zonghepaiming         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.yb.entity.vo.ComprehensiveRankingVO" >
+		SELECT  comprehensive_ranking.* FROM comprehensive_ranking  zonghepaiming 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.yb.entity.view.ComprehensiveRankingView" >
+
+		SELECT  comprehensive_ranking.* FROM comprehensive_ranking  zonghepaiming 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.yb.entity.view.ComprehensiveRankingView" >
+		SELECT * FROM comprehensive_ranking  zonghepaiming <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>

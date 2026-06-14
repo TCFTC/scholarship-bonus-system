@@ -1,0 +1,27 @@
+# 本地全 Docker：避开宿主机已占用的 3306/6379/5672，MinIO 走 host.docker.internal
+# 用法: scripts/docker-local-up.ps1
+# 或: docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+
+services:
+  mysql:
+    ports:
+      - "3307:3306"
+
+  redis:
+    ports:
+      - "6380:6379"
+
+  rabbitmq:
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.runtime
+    environment:
+      MINIO_ENDPOINT: http://host.docker.internal:9000
+      MINIO_ENABLED: "false"
+    networks:
+      - scholarship-net

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.ReviewVoteDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.yb.entity.ReviewVoteEntity" id="pingyitoupiaoMap">
+        <result property="title" column="title"/>
+        <result property="studentNo" column="student_no"/>
+        <result property="studentName" column="student_name"/>
+        <result property="department" column="department"/>
+        <result property="className" column="class_name"/>
+        <result property="avatar" column="avatar"/>
+        <result property="voteCount" column="vote_count"/>
+        <result property="publishTime" column="publish_time"/>
+        <result property="counselorAccount" column="counselor_account"/>
+        <result property="counselorName" column="counselor_name"/>
+        <result property="discussCount" column="discuss_count"/>
+        <result property="submitToAcademic" column="submit_to_academic"/>
+        <result property="academicAuditStatus" column="academic_audit_status"/>
+        <result property="academicAuditReply" column="academic_audit_reply"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.yb.entity.vo.ReviewVoteVO" >
+		SELECT * FROM review_vote  pingyitoupiao         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.yb.entity.vo.ReviewVoteVO" >
+		SELECT  review_vote.* FROM review_vote  pingyitoupiao 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.yb.entity.view.ReviewVoteView" >
+
+		SELECT  review_vote.* FROM review_vote  pingyitoupiao 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.yb.entity.view.ReviewVoteView" >
+		SELECT * FROM review_vote  pingyitoupiao <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>

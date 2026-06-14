@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.ObjectionInfoDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.yb.entity.ObjectionInfoEntity" id="yiyixinxiMap">
+        <result property="title" column="title"/>
+        <result property="studentNo" column="student_no"/>
+        <result property="studentName" column="student_name"/>
+        <result property="department" column="department"/>
+        <result property="className" column="class_name"/>
+        <result property="avatar" column="avatar"/>
+        <result property="counselorAccount" column="counselor_account"/>
+        <result property="counselorName" column="counselor_name"/>
+        <result property="shensucailiao" column="shensucailiao"/>
+        <result property="shensushijian" column="shensushijian"/>
+        <result property="auditStatus" column="audit_status"/>
+        <result property="auditReply" column="audit_reply"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.yb.entity.vo.ObjectionInfoVO" >
+		SELECT * FROM objection_info  yiyixinxi         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.yb.entity.vo.ObjectionInfoVO" >
+		SELECT  objection_info.* FROM objection_info  yiyixinxi 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.yb.entity.view.ObjectionInfoView" >
+
+		SELECT  objection_info.* FROM objection_info  yiyixinxi 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.yb.entity.view.ObjectionInfoView" >
+		SELECT * FROM objection_info  yiyixinxi <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>

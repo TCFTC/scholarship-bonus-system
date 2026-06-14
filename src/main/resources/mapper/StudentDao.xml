@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.StudentDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.yb.entity.StudentEntity" id="xueshengMap">
+        <result property="studentNo" column="student_no"/>
+        <result property="password" column="password"/>
+        <result property="studentName" column="student_name"/>
+        <result property="gender" column="gender"/>
+        <result property="department" column="department"/>
+        <result property="className" column="class_name"/>
+        <result property="avatar" column="avatar"/>
+        <result property="credit" column="credit"/>
+        <result property="mobile" column="mobile"/>
+        <result property="securityQuestion" column="security_question"/>
+        <result property="securityAnswer" column="security_answer"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.yb.entity.vo.StudentVO" >
+		SELECT * FROM student  xuesheng         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.yb.entity.vo.StudentVO" >
+		SELECT  student.* FROM student  xuesheng 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.yb.entity.view.StudentView" >
+
+		SELECT  student.* FROM student  xuesheng 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.yb.entity.view.StudentView" >
+		SELECT * FROM student  xuesheng <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>

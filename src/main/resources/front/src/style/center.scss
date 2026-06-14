@@ -1,0 +1,31 @@
+.center-page {
+  width: 100%;
+  padding: 0 0 20px;
+  font-size: 15px;
+  background: #F8FAFC;
+}
+
+.center-page .center-page-inner {
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 5%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.center-page .center-page-inner .left {
+  flex: none;
+  width: 260px;
+}
+
+.center-page .center-page-inner .right {
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  border: 1px solid #E2E8F0;
+}

@@ -1,0 +1,202 @@
+.el-dialog.yy-dialog {
+  --el-dialog-width: 60%;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 60px;
+  max-width: 1150px;
+  min-width: 720px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+
+  .el-dialog__header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 56px;
+    background: linear-gradient(135deg, #4F46E5, #7C3AED);
+    padding: 0;
+  }
+
+  .el-dialog__title {
+    color: #fff;
+    font-weight: 600;
+    font-size: 17px;
+  }
+
+  .el-dialog__headerbtn .el-dialog__close {
+    color: #fff;
+    font-size: 20px;
+    &:hover { color: #F59E0B; }
+  }
+
+  .el-dialog__body {
+    padding: 24px 32px;
+    font-size: 15px;
+  }
+}
+
+.editform {
+  background: none;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 15px;
+  padding: 0 0 20px 0;
+
+  .el-form-item {
+    padding: 0;
+    margin: 0;
+    width: calc(50% - 10px);
+    height: auto;
+
+    &:has(.ql),
+    &:has(textarea) {
+      width: 100%;
+    }
+  }
+
+  .el-form-item__label {
+    width: 120px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #475569;
+  }
+
+  .el-form-item__content {
+    align-items: flex-start;
+    font-size: inherit;
+  }
+
+  --ab-input-height: 44px;
+
+  .el-input {
+    --el-input-height: var(--ab-input-height);
+    font-size: 15px;
+  }
+  .el-input__wrapper {
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px #E2E8F0;
+    transition: all 0.2s;
+    &:hover { box-shadow: 0 0 0 1px #4F46E5; }
+  }
+  .el-select__wrapper {
+    line-height: var(--ab-input-height);
+    height: var(--ab-input-height);
+    font-size: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px #E2E8F0;
+  }
+  .el-textarea {
+    font-size: 15px;
+  }
+  .el-textarea__inner {
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px #E2E8F0;
+  }
+
+  .el-switch {
+    font-size: inherit;
+    --el-switch-on-color: #4F46E5;
+  }
+  .el-switch__core {
+    height: var(--ab-input-height);
+    line-height: var(--ab-input-height);
+    padding: 0 15px 0 10px;
+  }
+  .el-switch__action {
+    left: calc(100% - 22px) !important;
+  }
+
+  .el-upload-list--picture-card {
+    --el-upload-list-picture-card-size: 100px;
+  }
+  .el-upload--picture-card {
+    --el-upload-picture-card-size: 100px;
+  }
+
+  .ql-container {
+    font-size: inherit;
+  }
+
+  .btn-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 8px 0 0;
+    gap: 16px;
+
+    .submit-btn {
+      border: none;
+      color: #fff;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      height: 42px;
+      line-height: 42px;
+      min-width: 140px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 15px;
+      transition: all 0.2s;
+      &:hover {
+        opacity: 0.9;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+      }
+    }
+
+    .cancel-btn {
+      color: #475569;
+      border: 1px solid #E2E8F0;
+      background: #fff;
+      height: 42px;
+      line-height: 42px;
+      min-width: 140px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 15px;
+      transition: all 0.2s;
+      &:hover {
+        background: #F1F5F9;
+        border-color: #CBD5E1;
+      }
+    }
+  }
+
+  .face-form-item {
+    display: flex;
+    font-size: inherit;
+    img {
+      width: 102px;
+      height: 102px;
+      border-radius: 8px;
+      border: 1px solid #E2E8F0;
+      object-fit: cover;
+    }
+  }
+
+  .el-button {
+    font-size: inherit;
+    min-height: 40px;
+    margin-left: 10px;
+    border-radius: 8px;
+  }
+}
+
+.pay-wrapper .pay-type-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.table-image {
+  height: 32px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.table-button-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  .el-button+.el-button { margin-left: 0; }
+}

@@ -1,0 +1,37 @@
+# Build and Release Folders
+bin-debug/
+bin-release/
+[Oo]bj/
+[Bb]in/
+target/
+
+# Other files and folders
+.settings/
+.idea/
+*.iml
+
+# Executables
+*.swf
+*.air
+*.ipa
+*.apk
+
+# Env & secrets
+.env
+.env.*
+!env.*.example
+!*.env.example
+
+# Logs & uploads
+logs/
+upload/
+
+# Frontend (embedded Vue)
+src/main/resources/front/node_modules/
+src/main/resources/front/dist/
+src/main/resources/admin/node_modules/
+src/main/resources/admin/dist/
+
+# OS
+.DS_Store
+*.log

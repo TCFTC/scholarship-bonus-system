@@ -1,0 +1,55 @@
+/* 公告 / 富文本正文（弹窗、详情、通知列表共用） */
+.announcement-body,
+.rich-text-body {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #334155;
+  word-break: break-word;
+
+  p {
+    margin: 0 0 12px;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 8px 0;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.4em;
+    margin: 0 0 12px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 16px 0 8px;
+    color: #0f172a;
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--btn-bg-color-, #2563eb);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  blockquote {
+    margin: 12px 0;
+    padding: 10px 14px;
+    border-left: 4px solid #cbd5e1;
+    background: #f8fafc;
+    color: #64748b;
+    border-radius: 0 8px 8px 0;
+  }
+}

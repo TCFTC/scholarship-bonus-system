@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.VoteInfoDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.yb.entity.VoteInfoEntity" id="toupiaoxinxiMap">
+        <result property="title" column="title"/>
+        <result property="studentNo" column="student_no"/>
+        <result property="studentName" column="student_name"/>
+        <result property="department" column="department"/>
+        <result property="className" column="class_name"/>
+        <result property="avatar" column="avatar"/>
+        <result property="voteCount" column="vote_count"/>
+        <result property="voteTime" column="vote_time"/>
+        <result property="counselorAccount" column="counselor_account"/>
+        <result property="counselorName" column="counselor_name"/>
+        <result property="crossUserId" column="cross_user_id"/>
+        <result property="crossRefId" column="cross_ref_id"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.yb.entity.vo.VoteInfoVO" >
+		SELECT * FROM vote_info  toupiaoxinxi         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.yb.entity.vo.VoteInfoVO" >
+		SELECT  vote_info.* FROM vote_info  toupiaoxinxi 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.yb.entity.view.VoteInfoView" >
+
+		SELECT  vote_info.* FROM vote_info  toupiaoxinxi 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.yb.entity.view.VoteInfoView" >
+		SELECT * FROM vote_info  toupiaoxinxi <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>

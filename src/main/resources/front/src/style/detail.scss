@@ -1,0 +1,57 @@
+.detail-page {
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 5%;
+  font-size: 15px;
+
+  /* 详情页彻底隐藏 Quill 编辑器残留（工具栏、下拉三角箭头等） */
+  .ql,
+  .ql-toolbar,
+  .ql-container,
+  .ql-picker,
+  .ql-picker-label,
+  .ql-picker-options,
+  .ql-formats {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .discuss-tab .comment-box,
+  .discuss-tab .comment-text {
+    display: block !important;
+    visibility: visible !important;
+    height: auto !important;
+    overflow: visible !important;
+    pointer-events: auto !important;
+  }
+
+  .left-right {
+    display: flex;
+    padding: 24px;
+    gap: 28px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    border: 1px solid #E2E8F0;
+  }
+
+  .detail-left {
+    flex: auto;
+    width: 0;
+  }
+
+  .detail-right {
+    flex: none;
+    width: 320px;
+  }
+
+  /* 详情轮播：单图时不显示左右箭头 */
+  .banner-wrapper-detail {
+    .el-carousel__arrow {
+      background-color: rgba(0, 0, 0, 0.35);
+    }
+  }
+}

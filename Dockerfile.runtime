@@ -1,0 +1,20 @@
+# 本地/快速部署：使用宿主机 mvn package 产物，避免 Docker 内拉 node/maven 镜像
+# 国内网络可用 DaoCloud 镜像；若可直连 Docker Hub 可改为 eclipse-temurin:17-jre-alpine
+FROM docker.m.daocloud.io/eclipse-temurin:17-jre-alpine
+
+WORKDIR /app
+
+ENV TZ=Asia/Shanghai
+RUN apk add --no-cache tzdata curl \
+    && cp /usr/share/zoneinfo/${TZ} /etc/localtime \
+    && echo "${TZ}" > /etc/timezone \
+    && mkdir -p /app/upload /app/logs/xxl-job
+
+COPY target/springboot-bonus-0.0.1-SNAPSHOT.jar app.jar
+
+EXPOSE 8080 9999
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=180s --retries=5 \
+  CMD curl -f http://127.0.0.1:8080/springboot/ || exit 1
+
+ENTRYPOINT ["java", "-jar", "app.jar"]

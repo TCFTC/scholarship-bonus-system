@@ -1,0 +1,151 @@
+# Tomcat
+server:
+  tomcat:
+    uri-encoding: UTF-8
+  port: 8080
+  servlet:
+    context-path:  /springboot
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  datasource:
+    driverClassName: com.mysql.cj.jdbc.Driver
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://127.0.0.1:3306/springboot3w7p13w26?useUnicode=true&characterEncoding=utf-8&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:123456}
+
+  #        driverClassName: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  #        url: jdbc:sqlserver://127.0.0.1:1433;DatabaseName=springboot3w7p13w26
+  #        username: sa
+  #        password: 123456
+
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+  web:
+    resources:
+      static-locations: classpath:/admin/, classpath:/front/, classpath:/static/
+
+  # RabbitMQ配置
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:guest}
+    password: ${SPRING_RABBITMQ_PASSWORD:guest}
+    virtual-host: /
+    listener:
+      simple:
+        acknowledge-mode: manual
+        concurrency: 1
+        max-concurrency: 10
+    template:
+      mandatory: true
+  amqp:
+    deserialization:
+      trust:
+        all: true
+
+  # Email配置 - QQ邮箱SMTP（可用环境变量覆盖；.env 中勿写空值 SPRING_MAIL_USERNAME=）
+  # QQ邮箱：设置 → 账户 → POP3/SMTP → 开启并获取授权码（非QQ登录密码）
+  mail:
+    host: ${SPRING_MAIL_HOST:smtp.qq.com}
+    port: ${SPRING_MAIL_PORT:587}
+    username: ${SPRING_MAIL_USERNAME:1603667366@qq.com}
+    password: ${SPRING_MAIL_PASSWORD:jhbdcbdksxsijhbc}
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          ssl:
+            enable: false
+
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:127.0.0.1}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      password: ${SPRING_DATA_REDIS_PASSWORD:}
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-wait: -1ms
+          max-idle: 8
+          min-idle: 0
+
+# 文件上传（MinIO 关闭时使用本地目录）
+app:
+  upload-path: ${APP_UPLOAD_PATH:./upload}
+
+# ChromaDB（Docker 内服务名 chromadb）
+chromadb:
+  url: ${CHROMADB_URL:http://localhost:8000}
+
+# MinIO 对象存储（复用 Docker 容器 couple-minio: 9000/9001）
+# Docker 部署时通过环境变量 MINIO_ENDPOINT 等覆盖（见 docker-compose.yml）
+minio:
+  enabled: ${MINIO_ENABLED:true}
+  endpoint: ${MINIO_ENDPOINT:http://127.0.0.1:9000}
+  access-key: ${MINIO_ACCESS_KEY:minioadmin}
+  secret-key: ${MINIO_SECRET_KEY:minioadmin123}
+  bucket: ${MINIO_BUCKET:scholarship}
+
+# Filestash文件管理器配置
+filestash:
+  url: http://localhost:8334
+  storage:
+    type: minio
+    endpoint: http://127.0.0.1:9000
+    bucket: scholarship
+
+# 百炼AI配置
+bailian:
+  api-key: ${BAILIAN_API_KEY:sk-181f54afc7304888bf752dad25550940}
+  model: qwen-plus
+  url: https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions
+# XXL-JOB 分布式任务调度（调度中心默认 http://127.0.0.1:8088/xxl-job-admin）
+xxl:
+  job:
+    enabled: ${XXL_JOB_ENABLED:true}
+    access-token: ${XXL_JOB_ACCESS_TOKEN:scholarship_xxl_token}
+    admin:
+      addresses: ${XXL_JOB_ADMIN_ADDRESSES:http://127.0.0.1:8088/xxl-job-admin}
+    executor:
+      appname: ${XXL_JOB_EXECUTOR_APPNAME:scholarship-executor}
+      address: ${XXL_JOB_EXECUTOR_ADDRESS:}
+      ip: ${XXL_JOB_EXECUTOR_IP:}
+      port: ${XXL_JOB_EXECUTOR_PORT:9999}
+      logpath: ${XXL_JOB_EXECUTOR_LOGPATH:./logs/xxl-job}
+      logretentiondays: ${XXL_JOB_LOG_RETENTION_DAYS:30}
+
+#mybatis
+mybatis-plus:
+  mapper-locations: classpath*:mapper/*.xml
+  #实体扫描，多个package用逗号或者分号分隔
+  typeAliasesPackage: com.yb.entity
+  global-config:
+    #主键类型  0:"数据库ID自增", 1:"用户输入ID",2:"全局唯一ID (数字类型唯一ID)", 3:"全局唯一ID UUID";
+    id-type: 1
+    #字段策略 0:"忽略判断",1:"非 NULL 判断"),2:"非空判断"
+    field-strategy: 1
+    #驼峰下划线转换
+    db-column-underline: true
+    #刷新mapper 调试神器
+    refresh-mapper: true
+    #逻辑删除配置
+    logic-delete-value: -1
+    logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    call-setters-on-nulls: true
+    #springboot 项目mybatis plus 设置 jdbcTypeForNull (oracle数据库需配置JdbcType.NULL, 默认是Other)
+    jdbc-type-for-null: 'null'

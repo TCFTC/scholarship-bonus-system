@@ -1,0 +1,46 @@
+package com.yb.dao;
+
+import java.util.List;
+import java.util.Map;
+
+/**
+ * 通用接口
+ */
+public interface CommonDao{
+    List<String> getOption(Map<String, Object> params);
+
+    Map<String, Object> getFollowByOption(Map<String, Object> params);
+
+    List<String> getFollowByOption2(Map<String, Object> params);
+
+    void sh(Map<String, Object> params);
+
+    int remindCount(Map<String, Object> params);
+
+    Map<String, Object> selectCal(Map<String, Object> params);
+
+    List<Map<String, Object>> selectGroup(Map<String, Object> params);
+
+    List<Map<String, Object>> selectValue(Map<String, Object> params);
+
+    List<Map<String, Object>> selectTimeStatValue(Map<String, Object> params);
+
+    int updateColumn(Map<String, Object> params);
+
+    int deleteColumn(Map<String, Object> params);
+
+    /** 批量审核 */
+    int shBatch(Map<String, Object> params);
+
+    /** 批量更新状态 */
+    int batchUpdateStatus(Map<String, Object> params);
+
+    /** 查询表所有数据(用于导出) */
+    List<Map<String, Object>> selectAllForExport(Map<String, Object> params);
+
+    /** 获取表列信息 */
+    List<Map<String, Object>> getTableColumns(Map<String, Object> params);
+
+    /** 批量插入 */
+    int batchInsert(Map<String, Object> params);
+}

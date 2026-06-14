@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.EvaluationResultDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.yb.entity.EvaluationResultEntity" id="pingdingjieguoMap">
+        <result property="title" column="title"/>
+        <result property="studentNo" column="student_no"/>
+        <result property="studentName" column="student_name"/>
+        <result property="department" column="department"/>
+        <result property="className" column="class_name"/>
+        <result property="avatar" column="avatar"/>
+        <result property="voteCount" column="vote_count"/>
+        <result property="submitTime" column="submit_time"/>
+        <result property="counselorAccount" column="counselor_account"/>
+        <result property="counselorName" column="counselor_name"/>
+        <result property="auditStatus" column="audit_status"/>
+        <result property="auditReply" column="audit_reply"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.yb.entity.vo.EvaluationResultVO" >
+		SELECT * FROM evaluation_result  pingdingjieguo         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.yb.entity.vo.EvaluationResultVO" >
+		SELECT  evaluation_result.* FROM evaluation_result  pingdingjieguo 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.yb.entity.view.EvaluationResultView" >
+
+		SELECT  evaluation_result.* FROM evaluation_result  pingdingjieguo 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.yb.entity.view.EvaluationResultView" >
+		SELECT * FROM evaluation_result  pingdingjieguo <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>

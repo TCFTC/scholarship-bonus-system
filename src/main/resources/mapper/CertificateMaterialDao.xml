@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.CertificateMaterialDao">
+    <resultMap type="com.yb.entity.CertificateMaterialEntity" id="certificateMaterialMap">
+        <result property="studentNo" column="student_no"/>
+        <result property="studentName" column="student_name"/>
+        <result property="className" column="class_name"/>
+        <result property="certificateType" column="certificate_type"/>
+        <result property="imagePath" column="image_path"/>
+        <result property="ocrText" column="ocr_text"/>
+        <result property="ocrStatus" column="ocr_status"/>
+        <result property="reviewStatus" column="review_status"/>
+        <result property="reviewResult" column="review_result"/>
+        <result property="missingMaterial" column="missing_material"/>
+        <result property="fraudRisk" column="fraud_risk"/>
+        <result property="formatError" column="format_error"/>
+        <result property="consistencyCheck" column="consistency_check"/>
+        <result property="authenticityCheck" column="authenticity_check"/>
+        <result property="reviewDetail" column="review_detail"/>
+        <result property="reviewTime" column="review_time"/>
+        <result property="addTime" column="add_time"/>
+    </resultMap>
+
+    <select id="selectListVO" resultType="com.yb.entity.vo.CertificateMaterialVO">
+        SELECT * FROM certificate_material
+        <where>${ew.sqlSegment}</where>
+    </select>
+    <select id="selectVO" resultType="com.yb.entity.vo.CertificateMaterialVO">
+        SELECT certificate_material.* FROM certificate_material
+        <where>${ew.sqlSegment}</where>
+    </select>
+    <select id="selectListView" resultType="com.yb.entity.view.CertificateMaterialView">
+        SELECT certificate_material.* FROM certificate_material
+        <where>${ew.sqlSegment}</where>
+    </select>
+    <select id="selectView" resultType="com.yb.entity.view.CertificateMaterialView">
+        SELECT * FROM certificate_material
+        <where>${ew.sqlSegment}</where>
+    </select>
+</mapper>

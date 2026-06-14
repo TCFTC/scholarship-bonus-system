@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.SchoolClassDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.yb.entity.SchoolClassEntity" id="banjiMap">
+        <result property="className" column="class_name"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.yb.entity.vo.SchoolClassVO" >
+		SELECT * FROM school_class  banji         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.yb.entity.vo.SchoolClassVO" >
+		SELECT  school_class.* FROM school_class  banji 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.yb.entity.view.SchoolClassView" >
+
+		SELECT  school_class.* FROM school_class  banji 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.yb.entity.view.SchoolClassView" >
+		SELECT * FROM school_class  banji <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>

@@ -1,0 +1,1 @@
+import{Dt as e,G as t,Y as n,st as r,wt as i}from"./index.dev-Buc6Jnyo.js";import"./common-qgsmEd-p.js";import"./role-DDyZyLvm.js";import{t as a}from"./utils-BxUnRGfg.js";var o=Object.assign({inheritAttrs:!1},{__name:`TableHtml`,props:[`value`],setup(o){let s=t(()=>a(o.value));return(t,a)=>(r(),n(`span`,null,e(i(s)),1))}});export{o as default};

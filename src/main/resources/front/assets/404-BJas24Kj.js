@@ -1,0 +1,1 @@
+import{st as e,xt as t}from"./index.dev-DYMtaLQx.js";import{t as n}from"./_plugin-vue_export-helper-9n1O4nl6.js";var r={};function i(n,r){return t(),e(`div`,null,`404 页面未找到!`)}var a=n(r,[[`render`,i]]);export{a as default};

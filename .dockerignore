@@ -1,0 +1,8 @@
+node_modules/
+target/*
+!target/*.jar
+.git/
+*.log
+.idea/
+.vscode/
+*.iml
